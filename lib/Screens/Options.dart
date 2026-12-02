@@ -44,9 +44,37 @@ class _OptionsScreenState extends State<OptionsScreen> {
     methods.navigateTo(context, screen);
   }
 
+
+Widget buildButtons(List<(String, Widget)> screens, int columns) {
+  return LayoutBuilder(
+    builder: (context, constraints) {
+      final buttonWidth =
+          (constraints.maxWidth - (columns - 1) * 10) / columns;
+
+      return Wrap(
+        spacing: 5,
+        runSpacing: 5,
+        children: screens.map((item) {
+          return SizedBox(
+            width: buttonWidth,
+            height: 60,
+            child: Button_Widget(
+              context,
+              item.$1,
+              Colors.black,
+              () => navigate(item.$2),
+            ),
+          );
+        }).toList(),
+      );
+    },
+  );
+}
+
+
 @override
 Widget build(BuildContext context) {
-  final screens = [
+  final screens = <(String, Widget)>[
     ('Today Cash Book', const Todaycb()),
     ('General Ledger', const DailyCashBook()),
     ('Gud Bill', const GudBillScreen()),
@@ -61,49 +89,35 @@ Widget build(BuildContext context) {
     body: SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final width = constraints.maxWidth;
-
-          final columns = width >= 900
-              ? 4
-              : width >= 550
-                  ? 3
-                  : 2;
+          final isLandscape = constraints.maxWidth >= 700;
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(12),
             child: Column(
               children: [
-                // Image / Slogan
-                methods.showSlogan(context),
-
-                const SizedBox(height: 15),
-
-                // Buttons
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: screens.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: columns,
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 10,
-                    mainAxisExtent: 60,
-                  ),
-                  itemBuilder: (context, index) {
-                    final (title, screen) = screens[index];
-
-                    return Button_Widget(
-                      context,
-                      title,
-                      Colors.black,
-                      () => navigate(screen),
-                    );
-                  },
-                ),
+                if (isLandscape)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: methods.showSlogan(context),
+                      ),
+                      const SizedBox(width: 15),
+                      Expanded(
+                        flex: 2,
+                        child: buildButtons(screens, 2),
+                      ),
+                    ],
+                  )
+                else ...[
+                  methods.showSlogan(context),
+                  const SizedBox(height: 15),
+                  buildButtons(screens, 2),
+                ],
 
                 const SizedBox(height: 20),
 
-                // Banking Balances - Always at bottom
                 AccountBalanceGrid(
                   accountBalances: accountBalances,
                   onRefresh: fetchBalances,
@@ -116,5 +130,6 @@ Widget build(BuildContext context) {
     ),
   );
 }
+
 
 }

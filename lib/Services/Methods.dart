@@ -3,27 +3,26 @@ import 'package:shop/Services/GsheetApi.dart';
 
 class Methods {
   // Main Screen pr show hona wala Card Logo
-  showSlogan(BuildContext context) {
-    double width = MediaQuery.of(context).size.width;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      child: SizedBox(
-        height: 250,
-        width: width / 1, //desktop 2.5 - mobile 1
-        child: Card(
-          semanticContainer: true,
-          clipBehavior: Clip.antiAliasWithSaveLayer,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.0),
-          ),
-          elevation: 10,
-          margin: const EdgeInsets.all(10),
-          child: Image.asset('assets/logo.jpeg', fit: BoxFit.fill),
-        ),
+  
+Widget showSlogan(BuildContext context, {double height = 220}) {
+  return SizedBox(
+    width: double.infinity,
+    height: height,
+    child: Card(
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
       ),
-    );
-  } //End Here
+      elevation: 5,
+      margin: const EdgeInsets.all(5),
+      child: Image.asset(
+        'assets/logo.jpeg',
+        fit: BoxFit.fill,
+      ),
+    ),
+  );
+}
+
 
   // Navigate Method
   void navigateTo(BuildContext context, Widget screen) {
@@ -41,13 +40,11 @@ class Methods {
       "UBL Ali": 0.0,
       "Meezan Ali": 0.0,
       "AlHabib Ali": 0.0,
-      "Allied Ali": 0.0,
       "MCB Ali": 0.0,
       "UBL Abu": 0.0,
       "Meezan Abu": 0.0,
       "AlHabib Abu": 0.0,
       "Faisal Bank Ali": 0.0,
-      "Islami Bank Ali": 0.0,
       "Dukan Cash": 0.0,
     };
   }
